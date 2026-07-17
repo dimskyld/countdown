@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lestari - Countdown</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Font Judul -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:Poppins,sans-serif;
+min-height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(
+180deg,
+#3b82f6 0%,
+#5ea8ff 30%,
+#8fc8ff 65%,
+#dff3ff 100%
+);
+
+position:relative;
+
+}
+
+/* =========================
+AWAN
+========================= */
+
+.cloud{
+
+position:absolute;
+background:white;
+border-radius:100px;
+opacity:.75;
+
+}
+
+.cloud::before,
+.cloud::after{
+
+content:"";
+position:absolute;
+background:white;
+border-radius:50%;
+
+}
+
+.cloud1{
+
+width:180px;
+height:60px;
+top:8%;
+left:-200px;
+animation:cloudMove 36s linear infinite;
+
+}
+
+.cloud1::before{
+
+width:80px;
+height:80px;
+left:18px;
+top:-30px;
+
+}
+
+.cloud1::after{
+
+width:90px;
+height:90px;
+right:22px;
+top:-40px;
+
+}
+
+.cloud2{
+
+width:230px;
+height:70px;
+top:32%;
+left:-260px;
+animation:cloudMove 45s linear infinite;
+animation-delay:-12s;
+
+}
+
+.cloud2::before{
+
+width:90px;
+height:90px;
+left:30px;
+top:-40px;
+
+}
+
+.cloud2::after{
+
+width:100px;
+height:100px;
+right:30px;
+top:-45px;
+
+}
+
+.cloud3{
+
+width:150px;
+height:55px;
+top:72%;
+left:-170px;
+animation:cloudMove 30s linear infinite;
+animation-delay:-22s;
+
+}
+
+.cloud3::before{
+
+width:65px;
+height:65px;
+left:15px;
+top:-28px;
+
+}
+
+.cloud3::after{
+
+width:75px;
+height:75px;
+right:18px;
+top:-33px;
+
+}
+
+@keyframes cloudMove{
+
+from{
+
+transform:translateX(0);
+
+}
+
+to{
+
+transform:translateX(calc(100vw + 450px));
+
+}
+
+}
+
+/* ========================= */
+
+.card{
+
+width:92%;
+max-width:620px;
+padding:45px 30px;
+text-align:center;
+
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(15px);
+
+border-radius:28px;
+
+border:1px solid rgba(255,255,255,.35);
+
+box-shadow:0 15px 40px rgba(0,0,0,.2);
+
+z-index:5;
+
+}
+
+h1{
+
+font-family:"Cinzel",serif;
+font-size:2.4rem;
+font-weight:900;
+color:white;
+text-shadow:0 5px 15px rgba(0,0,0,.25);
+
+}
+
+.countdown{
+
+margin-top:35px;
+display:flex;
+justify-content:center;
+gap:14px;
+flex-wrap:wrap;
+
+}
+
+.box{
+
+background:white;
+padding:18px;
+width:90px;
+border-radius:18px;
+box-shadow:0 10px 20px rgba(0,0,0,.15);
+
+}
+
+.number{
+
+font-size:2rem;
+font-weight:700;
+color:#2563eb;
+
+}
+
+.label{
+
+font-size:.85rem;
+color:#666;
+
+}
+
+#status{
+
+margin-top:28px;
+font-size:1rem;
+font-weight:600;
+color:white;
+
+}
+
+.presave{
+
+margin-top:45px;
+
+}
+
+.presave a{
+
+text-decoration:none;
+font-weight:700;
+font-size:1.1rem;
+
+color:white;
+
+transition:.3s;
+
+}
+
+.presave a:hover{
+
+letter-spacing:1px;
+
+}
+
+/* =========================
+FIREWORK
+========================= */
+
+.firework{
+
+position:absolute;
+width:8px;
+height:8px;
+border-radius:50%;
+pointer-events:none;
+animation:explode 1.5s forwards;
+
+}
+
+@keyframes explode{
+
+0%{
+
+transform:scale(.2);
+opacity:1;
+
+}
+
+100%{
+
+transform:translate(var(--x),var(--y)) scale(2);
+opacity:0;
+
+}
+
+}
+
+.shooting{
+
+position:absolute;
+width:160px;
+height:2px;
+
+background:linear-gradient(to right,white,transparent);
+
+transform:rotate(-30deg);
+
+animation:shoot 1.5s linear forwards;
+
+}
+
+@keyframes shoot{
+
+from{
+
+top:-40px;
+left:120%;
+
+}
+
+to{
+
+top:70%;
+left:-20%;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+<div class="cloud cloud3"></div>
+
+<div class="card">
+
+<h1>
+Lestari,<br>
+Ia Cinta Pertamaku
+</h1>
+
+<div class="countdown">
+
+<div class="box">
+<div class="number" id="days">0</div>
+<div class="label">Hari</div>
+</div>
+
+<div class="box">
+<div class="number" id="hours">0</div>
+<div class="label">Jam</div>
+</div>
+
+<div class="box">
+<div class="number" id="minutes">0</div>
+<div class="label">Menit</div>
+</div>
+
+<div class="box">
+<div class="number" id="seconds">0</div>
+<div class="label">Detik</div>
+</div>
+
+</div>
+
+<div id="status"></div>
+
+<div class="presave">
+<a href="https://www.wattpad.com/user/dimsky_ld" target="_blank">
+Pre-save novel Lestari
+</a>
+</div>
+
+</div>
+
+<script>
+
+const releaseDate=new Date("2026-08-18T19:00:00").getTime();
+
+const d=document.getElementById("days");
+const h=document.getElementById("hours");
+const m=document.getElementById("minutes");
+const s=document.getElementById("seconds");
+
+const status=document.getElementById("status");
+
+let celebrated=false;
+
+setInterval(()=>{
+
+const now=new Date().getTime();
+
+const distance=releaseDate-now;
+
+if(distance>0){
+
+d.innerHTML=Math.floor(distance/(1000*60*60*24));
+
+h.innerHTML=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+
+m.innerHTML=Math.floor((distance%(1000*60*60))/60000);
+
+s.innerHTML=Math.floor((distance%60000)/1000);
+
+status.innerHTML="Menuju perilisan novel...";
+
+}else{
+
+d.innerHTML=0;
+h.innerHTML=0;
+m.innerHTML=0;
+s.innerHTML=0;
+
+status.innerHTML="🎉 Novel Lestari telah resmi dirilis!";
+
+if(!celebrated){
+
+celebrated=true;
+
+celebrate();
+
+}
+
+}
+
+},1000);
+
+function celebrate(){
+
+for(let i=0;i<120;i++){
+
+const dot=document.createElement("div");
+
+dot.className="firework";
+
+dot.style.background=`hsl(${Math.random()*360},100%,60%)`;
+
+dot.style.left=(40+Math.random()*20)+"%";
+
+dot.style.top=(20+Math.random()*40)+"%";
+
+dot.style.setProperty("--x",(Math.random()*500-250)+"px");
+
+dot.style.setProperty("--y",(Math.random()*500-250)+"px");
+
+document.body.appendChild(dot);
+
+setTimeout(()=>dot.remove(),1800);
+
+}
+
+for(let i=0;i<6;i++){
+
+setTimeout(()=>{
+
+const star=document.createElement("div");
+
+star.className="shooting";
+
+star.style.top=(Math.random()*40)+"%";
+
+document.body.appendChild(star);
+
+setTimeout(()=>star.remove(),1600);
+
+},i*450);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
