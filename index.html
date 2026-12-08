@@ -1,483 +1,1594 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Tolong Bertahan, Langit Sangat Indah Hari Ini - Countdown</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<!-- Font Judul -->
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-body{
-
-font-family:Poppins,sans-serif;
-min-height:100vh;
-overflow:hidden;
-display:flex;
-justify-content:center;
-align-items:center;
-background:linear-gradient(
-180deg,
-#3b82f6 0%,
-#5ea8ff 30%,
-#8fc8ff 65%,
-#dff3ff 100%
-);
-
-position:relative;
-
-}
-
-/* =========================
-AWAN
-========================= */
-
-.cloud{
-
-position:absolute;
-background:white;
-border-radius:100px;
-opacity:.75;
-
-}
-
-.cloud::before,
-.cloud::after{
-
-content:"";
-position:absolute;
-background:white;
-border-radius:50%;
-
-}
-
-.cloud1{
-
-width:180px;
-height:60px;
-top:8%;
-left:-200px;
-animation:cloudMove 36s linear infinite;
-
-}
-
-.cloud1::before{
-
-width:80px;
-height:80px;
-left:18px;
-top:-30px;
-
-}
-
-.cloud1::after{
-
-width:90px;
-height:90px;
-right:22px;
-top:-40px;
-
-}
-
-.cloud2{
-
-width:230px;
-height:70px;
-top:32%;
-left:-260px;
-animation:cloudMove 45s linear infinite;
-animation-delay:-12s;
-
-}
-
-.cloud2::before{
-
-width:90px;
-height:90px;
-left:30px;
-top:-40px;
-
-}
-
-.cloud2::after{
-
-width:100px;
-height:100px;
-right:30px;
-top:-45px;
-
-}
-
-.cloud3{
-
-width:150px;
-height:55px;
-top:72%;
-left:-170px;
-animation:cloudMove 30s linear infinite;
-animation-delay:-22s;
-
-}
-
-.cloud3::before{
-
-width:65px;
-height:65px;
-left:15px;
-top:-28px;
-
-}
-
-.cloud3::after{
-
-width:75px;
-height:75px;
-right:18px;
-top:-33px;
-
-}
-
-@keyframes cloudMove{
-
-from{
-
-transform:translateX(0);
-
-}
-
-to{
-
-transform:translateX(calc(100vw + 450px));
-
-}
-
-}
-
-/* ========================= */
-
-.card{
-
-width:92%;
-max-width:620px;
-padding:45px 30px;
-text-align:center;
-
-background:rgba(255,255,255,.18);
-backdrop-filter:blur(15px);
-
-border-radius:28px;
-
-border:1px solid rgba(255,255,255,.35);
-
-box-shadow:0 15px 40px rgba(0,0,0,.2);
-
-z-index:5;
-
-}
-
-h1{
-
-font-family:"Cinzel",serif;
-font-size:2.4rem;
-font-weight:900;
-color:white;
-text-shadow:0 5px 15px rgba(0,0,0,.25);
-
-}
-
-.countdown{
-
-margin-top:35px;
-display:flex;
-justify-content:center;
-gap:14px;
-flex-wrap:wrap;
-
-}
-
-.box{
-
-background:white;
-padding:18px;
-width:90px;
-border-radius:18px;
-box-shadow:0 10px 20px rgba(0,0,0,.15);
-
-}
-
-.number{
-
-font-size:2rem;
-font-weight:700;
-color:#2563eb;
-
-}
-
-.label{
-
-font-size:.85rem;
-color:#666;
-
-}
-
-#status{
-
-margin-top:28px;
-font-size:1rem;
-font-weight:600;
-color:white;
-
-}
-
-.presave{
-
-margin-top:45px;
-
-}
-
-.presave a{
-
-text-decoration:none;
-font-weight:700;
-font-size:1.1rem;
-
-color:white;
-
-transition:.3s;
-
-}
-
-.presave a:hover{
-
-letter-spacing:1px;
-
-}
-
-/* =========================
-FIREWORK
-========================= */
-
-.firework{
-
-position:absolute;
-width:8px;
-height:8px;
-border-radius:50%;
-pointer-events:none;
-animation:explode 1.5s forwards;
-
-}
-
-@keyframes explode{
-
-0%{
-
-transform:scale(.2);
-opacity:1;
-
-}
-
-100%{
-
-transform:translate(var(--x),var(--y)) scale(2);
-opacity:0;
-
-}
-
-}
-
-.shooting{
-
-position:absolute;
-width:160px;
-height:2px;
-
-background:linear-gradient(to right,white,transparent);
-
-transform:rotate(-30deg);
-
-animation:shoot 1.5s linear forwards;
-
-}
-
-@keyframes shoot{
-
-from{
-
-top:-40px;
-left:120%;
-
-}
-
-to{
-
-top:70%;
-left:-20%;
-
-}
-
-}
-
-</style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Wotspace — Komunitas JKT48</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a0c;
+      --bg-secondary: #121216;
+      --bg-elevated: #1a1a20;
+      --text-primary: #f5f5f7;
+      --text-secondary: #8e8e93;
+      --border-color: #26262e;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-soft: rgba(225, 29, 72, 0.14);
+      --like-color: #f43f5e;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --bg-elevated: #f1f3f5;
+      --text-primary: #111827;
+      --text-secondary: #6b7280;
+      --border-color: #e5e7eb;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-soft: rgba(225, 29, 72, 0.1);
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Layout Grid */
+    .app-container {
+      display: flex;
+      max-width: 1120px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    /* Left Sidebar (Desktop) */
+    .sidebar {
+      width: 240px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 24px 16px;
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      padding: 0 12px 24px;
+      cursor: pointer;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.75; }
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      text-align: left;
+      transition: var(--transition);
+    }
+
+    .nav-item:hover, .nav-item.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      transform: translateX(3px);
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+    }
+
+    /* Main Feed Column */
+    .main-column {
+      flex: 1;
+      max-width: 620px;
+      border-right: 1px solid var(--border-color);
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      background: rgba(10, 10, 12, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 15;
+    }
+
+    [data-theme="light"] .top-header {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .header-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Right Panel (Desktop) */
+    .right-panel {
+      width: 260px;
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .info-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-elevated);
+    }
+
+    .btn-sm {
+      padding: 6px 14px;
+      font-size: 13px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-elevated);
+      transform: rotate(8deg);
+    }
+
+    /* Composer */
+    .composer {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      gap: 12px;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #fb7185);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .composer-body {
+      flex: 1;
+    }
+
+    .composer textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 15px;
+      resize: none;
+      outline: none;
+      min-height: 64px;
+      line-height: 1.5;
+    }
+
+    .composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .media-preview {
+      margin-top: 10px;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      max-height: 280px;
+    }
+
+    .media-preview img, .media-preview video {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .remove-media {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.75);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+    }
+
+    /* Post Card */
+    .post-card {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      gap: 12px;
+      transition: background-color 0.2s ease;
+      animation: slideUp 0.35s ease;
+    }
+
+    .post-card:hover {
+      background-color: rgba(128, 128, 128, 0.03);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .post-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .post-author-info {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .author-name {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .author-name:hover {
+      text-decoration: underline;
+    }
+
+    .author-id {
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .oshi-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .post-content {
+      margin-top: 6px;
+      font-size: 15px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .post-media {
+      margin-top: 10px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .post-media img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .post-media iframe {
+      width: 100%;
+      height: 320px;
+      border: none;
+      display: block;
+    }
+
+    .post-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 12px;
+    }
+
+    .action-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 999px;
+      transition: var(--transition);
+    }
+
+    .action-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .action-btn.liked {
+      color: var(--like-color);
+    }
+
+    /* Comments Section */
+    .comments-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-color);
+      display: none;
+    }
+
+    .comments-box.open {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .comment-item {
+      padding: 8px 12px;
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+    }
+
+    .comment-reply {
+      margin-left: 22px;
+      border-left: 2px solid var(--accent);
+    }
+
+    .comment-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: var(--accent);
+    }
+
+    /* Manual Refresh Banner (Every 7 minutes) */
+    .manual-refresh-pill {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      animation: bounceIn 0.4s ease;
+    }
+
+    @keyframes bounceIn {
+      0% { transform: translate(-50%, -20px); opacity: 0; }
+      100% { transform: translate(-50%, 0); opacity: 1; }
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 440px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+
+    /* Profile & DM Views */
+    .profile-banner {
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .dm-container {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 120px);
+    }
+
+    .dm-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dm-bubble {
+      max-width: 75%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .dm-mine {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .dm-theirs {
+      align-self: flex-start;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-bottom-left-radius: 4px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      z-index: 200;
+      display: none;
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-primary);
+      border-top: 1px solid var(--border-color);
+      padding: 8px 12px;
+      justify-content: space-around;
+      z-index: 30;
+    }
+
+    @media (max-width: 960px) {
+      .right-panel { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .sidebar { display: none; }
+      .main-column { border-right: none; width: 100%; }
+      .mobile-nav { display: flex; }
+    }
+  </style>
 </head>
-
 <body>
 
-<div class="cloud cloud1"></div>
-<div class="cloud cloud2"></div>
-<div class="cloud cloud3"></div>
+  <!-- Tombol Refresh Manual Muncul Tiap 7 Menit -->
+  <button id="manualRefreshBtn" class="manual-refresh-pill" onclick="manualRefreshFeed()">
+    <span>↻</span> Refresh Beranda Sekarang
+  </button>
 
-<div class="card">
+  <div class="app-container">
+    <!-- Sidebar Desktop -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand" onclick="switchView('feed')">
+          <span class="brand-dot"></span>
+          <span>wotspace</span>
+        </div>
+        <nav class="nav-list">
+          <button class="nav-item active" id="nav-feed" onclick="switchView('feed')">🏠 Beranda</button>
+          <button class="nav-item" id="nav-search" onclick="switchView('search')">🔍 Cari Akun</button>
+          <button class="nav-item" id="nav-dm" onclick="switchView('dm')">✉️ Pesan (DM)</button>
+          <button class="nav-item" id="nav-profile" onclick="openMyProfile()">👤 Profil Saya</button>
+        </nav>
+      </div>
 
-<h1>
-Tolong Bertahan,<br>
-Langit Sangat Indah Hari Ini
-</h1>
+      <div id="sidebarAuthBox"></div>
+    </aside>
 
-<div class="countdown">
+    <!-- Main Content Column -->
+    <main class="main-column">
+      <header class="top-header">
+        <div class="header-title" id="headerTitle">Beranda JKT48</div>
+        <div class="header-actions">
+          <span id="syncIndicator" style="font-size:12px; color:var(--text-secondary);">Sinkron</span>
+          <button class="icon-btn" onclick="toggleTheme()" title="Ganti Mode Terang/Gelap">🌓</button>
+          <div id="mobileTopAuth"></div>
+        </div>
+      </header>
 
-<div class="box">
-<div class="number" id="days">0</div>
-<div class="label">Hari</div>
-</div>
+      <!-- VIEW: BERANDA -->
+      <section id="view-feed">
+        <!-- Composer Post (Tampil jika login) -->
+        <div id="composerContainer" class="composer" style="display:none;">
+          <div class="avatar" id="composerAvatar">W</div>
+          <div class="composer-body">
+            <textarea id="postText" placeholder="Apa kabar theater atau oshi kamu hari ini? (Fokus bahas JKT48 ya!)"></textarea>
+            <div id="mediaPreviewBox" class="media-preview" style="display:none;"></div>
+            <div class="composer-footer">
+              <div style="display:flex; gap:10px; align-items:center;">
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                  🖼️ Foto / Video
+                  <input type="file" id="mediaInput" accept="image/*,video/*" style="display:none;" onchange="handleMediaSelect(event)">
+                </label>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btnPublish" onclick="submitPost()">Posting</button>
+            </div>
+          </div>
+        </div>
 
-<div class="box">
-<div class="number" id="hours">0</div>
-<div class="label">Jam</div>
-</div>
+        <!-- Banner Ajakan Login untuk Pengunjung -->
+        <div id="guestBanner" style="padding:14px 20px; border-bottom:1px solid var(--border-color); background:var(--accent-soft); display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <span style="font-size:13px; font-weight:600;">Mode Pengunjung: Kamu bisa melihat linimasa. Masuk untuk posting, like, & DM!</span>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button class="btn btn-outline btn-sm" onclick="openAuthModal('login')">Masuk</button>
+            <button class="btn btn-primary btn-sm" onclick="openAuthModal('register')">Daftar</button>
+          </div>
+        </div>
 
-<div class="box">
-<div class="number" id="minutes">0</div>
-<div class="label">Menit</div>
-</div>
+        <div id="feedList"></div>
+      </section>
 
-<div class="box">
-<div class="number" id="seconds">0</div>
-<div class="label">Detik</div>
-</div>
+      <!-- VIEW: CARI AKUN -->
+      <section id="view-search" style="display:none; padding:20px;">
+        <input type="text" id="searchUserInput" class="input-field" placeholder="Cari nama, @userid, atau oshi..." oninput="renderUserSearch()">
+        <div id="searchUserResults" style="margin-top:16px;"></div>
+      </section>
 
-</div>
+      <!-- VIEW: PROFIL AKUN -->
+      <section id="view-profile" style="display:none;">
+        <div id="profileDetailContainer"></div>
+        <div id="profilePostsList"></div>
+      </section>
 
-<div id="status"></div>
+      <!-- VIEW: DIRECT MESSAGE (MUTUAL FOLLOW ONLY) -->
+      <section id="view-dm" style="display:none;">
+        <div id="dmListContainer" style="padding:20px;"></div>
+        <div id="dmChatRoom" class="dm-container" style="display:none;">
+          <div style="padding:12px 20px; border-bottom:1px solid var(--border-color); display:flex; align-items:center; gap:12px;">
+            <button class="btn btn-outline btn-sm" onclick="backToDmList()">← Kembali</button>
+            <strong id="dmPartnerName">@user</strong>
+          </div>
+          <div id="dmMessagesList" class="dm-messages"></div>
+          <div style="padding:12px 16px; border-top:1px solid var(--border-color); display:flex; gap:8px;">
+            <input type="text" id="dmInputText" class="input-field" placeholder="Tulis pesan..." onkeydown="if(event.key==='Enter') sendDirectMessage()">
+            <button class="btn btn-primary" onclick="sendDirectMessage()">Kirim</button>
+          </div>
+        </div>
+      </section>
+    </main>
 
-<div class="presave">
-<a href="https://www.wattpad.com/user/dimsky_ld" target="_blank">
-Pre-save novel #TBLSIHI
-</a>
-</div>
+    <!-- Right Panel Desktop -->
+    <aside class="right-panel">
+      <div class="info-card">
+        <h4 style="font-size:15px; margin-bottom:8px;">📌 Aturan Wotspace</h4>
+        <p style="font-size:13px; color:var(--text-secondary); line-height:1.5;">
+          Platform diskusi khusus seputar <strong>JKT48</strong>. Dilarang membagikan data pribadi atau informasi sensitif karena platform ini bersifat terbuka.
+        </p>
+      </div>
+      <div class="info-card">
+        <h4 style="font-size:15px; margin-bottom:6px;">⚡ Info Linimasa</h4>
+        <p style="font-size:12.5px; color:var(--text-secondary); line-height:1.5;">
+          Linimasa otomatis diperbarui setiap <strong>2 menit</strong>. Tombol refresh manual akan muncul setiap <strong>7 menit</strong>.
+        </p>
+      </div>
+    </aside>
+  </div>
 
-</div>
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav">
+    <button class="action-btn" onclick="switchView('feed')">🏠</button>
+    <button class="action-btn" onclick="switchView('search')">🔍</button>
+    <button class="action-btn" onclick="switchView('dm')">✉️</button>
+    <button class="action-btn" onclick="openMyProfile()">👤</button>
+  </nav>
 
-<script>
+  <!-- MODAL 1: PERINGATAN AWAL -->
+  <div id="welcomeWarningModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="font-size:32px; margin-bottom:10px;">⚠️</div>
+      <h3 class="modal-title">Selamat Datang di Wotspace!</h3>
+      <p style="font-size:14px; color:var(--text-secondary); line-height:1.6; margin-bottom:18px;">
+        Harap diperhatikan: <strong>Jangan membagikan informasi sensitif atau data pribadi</strong> (alamat, nomor HP, password asli, dll.) karena web ini bersifat <em>open source</em> dan publik.<br><br>
+        Mari fokuskan diskusi seputar <strong>JKT48</strong>, theater, event, dan oshi favoritmu dengan positif!
+      </p>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeWelcomeWarning()">Saya Mengerti & Lanjutkan</button>
+    </div>
+  </div>
 
-const releaseDate=new Date("2026-09-30T09:00:00").getTime();
+  <!-- MODAL 2: AUTH (MENU DAFTAR & LOGIN TERPISAH) -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 class="modal-title" id="authModalTitle" style="margin:0;">Masuk ke Wotspace</h3>
+        <button class="icon-btn" onclick="closeAuthModal()">✕</button>
+      </div>
 
-const d=document.getElementById("days");
-const h=document.getElementById("hours");
-const m=document.getElementById("minutes");
-const s=document.getElementById("seconds");
+      <!-- Tab Switcher Terpisah -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:18px; background:var(--bg-secondary); padding:4px; border-radius:12px;">
+        <button id="tabLoginBtn" class="btn btn-sm" onclick="switchAuthTab('login')">Login Akun</button>
+        <button id="tabRegisterBtn" class="btn btn-sm" onclick="switchAuthTab('register')">Daftar Akun</button>
+      </div>
 
-const status=document.getElementById("status");
+      <!-- FORM LOGIN -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>User ID</label>
+          <input type="text" id="loginUserId" class="input-field" placeholder="contoh: wotajkt48" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" class="input-field" placeholder="Masukkan password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="btnLoginSubmit">Masuk Sekarang</button>
+      </form>
 
-let celebrated=false;
+      <!-- FORM DAFTAR -->
+      <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Nama Tampilan</label>
+          <input type="text" id="regName" class="input-field" placeholder="Nama kamu" required>
+        </div>
+        <div class="form-group">
+          <label>User ID (Tanpa Spasi & Unik)</label>
+          <input type="text" id="regUserId" class="input-field" placeholder="contoh: fans_zee" oninput="this.value = this.value.replace(/\s/g, '')" required>
+          <small style="color:var(--text-secondary); font-size:11.5px;">Tidak boleh memakai spasi.</small>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="regPassword" class="input-field" placeholder="Buat password" required>
+        </div>
+        <div class="form-group">
+          <label>Oshi JKT48</label>
+          <input type="text" id="regOshi" class="input-field" placeholder="Contoh: Christy / Freya / Marsha" required>
+        </div>
+        <div class="form-group">
+          <label>Bio Singkat</label>
+          <textarea id="regBio" class="input-field" rows="2" placeholder="Ceritakan sedikit tentang kamu..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="btnRegSubmit">Buat Akun</button>
+      </form>
+    </div>
+  </div>
 
-setInterval(()=>{
+  <!-- MODAL 3: PERINGATAN PASSWORD SETELAH LOGIN -->
+  <div id="loginSuccessWarningModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="font-size:32px; margin-bottom:10px;">🔐</div>
+      <h3 class="modal-title">Login Berhasil!</h3>
+      <p style="font-size:14px; color:var(--text-secondary); line-height:1.6; margin-bottom:18px;">
+        <strong>Peringatan Keamanan:</strong> Harap jaga kerahasiaan password akun Wotspace kamu agar tidak bocor atau disalahgunakan oleh orang lain. Jangan pernah membagikan password kepada siapa pun!
+      </p>
+      <button class="btn btn-primary" style="width:100%;" onclick="document.getElementById('loginSuccessWarningModal').classList.remove('active')">Siap, Mengerti!</button>
+    </div>
+  </div>
 
-const now=new Date().getTime();
+  <div id="toast" class="toast"></div>
 
-const distance=releaseDate-now;
+  <script>
+    // Konfigurasi internal terenkapsulasi (tidak tampil di UI)
+    const _0xAPI = (() => {
+      const _u = "https://script.google.com/macros/s/AKfycbzBnMbQdtV7V4hxxiNACKL4UpgUQqUpAgeW2rjQfoY6I__ZN6sh-LOUrKrziKE3M2WDLg/exec";
+      return {
+        call: async (payload) => {
+          const res = await fetch(_u, {
+            method: "POST",
+            body: JSON.stringify(payload)
+          });
+          return await res.json();
+        }
+      };
+    })();
 
-if(distance>0){
+    // State Aplikasi
+    let currentUser = JSON.parse(localStorage.getItem("wotspace_user") || "null");
+    let appData = { users: [], posts: [], comments: [], follows: [] };
+    let selectedMedia = null;
+    let activeDmPartner = null;
+    let dmPollTimer = null;
 
-d.innerHTML=Math.floor(distance/(1000*60*60*24));
+    // Inisialisasi Awal
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedTheme = localStorage.getItem("wotspace_theme") || "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme);
 
-h.innerHTML=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+      if (!sessionStorage.getItem("wotspace_warned")) {
+        document.getElementById("welcomeWarningModal").classList.add("active");
+      }
 
-m.innerHTML=Math.floor((distance%(1000*60*60))/60000);
+      updateAuthUI();
+      loadFeed();
 
-s.innerHTML=Math.floor((distance%60000)/1000);
+      // Auto-refresh linimasa setiap 2 menit (120.000 ms)
+      setInterval(() => {
+        loadFeed(true);
+      }, 120000);
 
-status.innerHTML="Menuju perilisan novel...";
+      // Munculkan tombol refresh manual setiap 7 menit (420.000 ms)
+      setInterval(() => {
+        document.getElementById("manualRefreshBtn").style.display = "inline-flex";
+      }, 420000);
+    });
 
-}else{
+    function closeWelcomeWarning() {
+      sessionStorage.setItem("wotspace_warned", "1");
+      document.getElementById("welcomeWarningModal").classList.remove("active");
+    }
 
-d.innerHTML=0;
-h.innerHTML=0;
-m.innerHTML=0;
-s.innerHTML=0;
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("wotspace_theme", next);
+    }
 
-status.innerHTML="🎉 Novel Lestari telah resmi dirilis!";
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3200);
+    }
 
-if(!celebrated){
+    // --- NAVIGASI VIEW ---
+    function switchView(viewName) {
+      ["feed", "search", "profile", "dm"].forEach(v => {
+        document.getElementById("view-" + v).style.display = (v === viewName) ? "block" : "none";
+        const navBtn = document.getElementById("nav-" + v);
+        if (navBtn) navBtn.classList.toggle("active", v === viewName);
+      });
 
-celebrated=true;
+      if (dmPollTimer) clearInterval(dmPollTimer);
 
-celebrate();
+      if (viewName === "feed") {
+        document.getElementById("headerTitle").textContent = "Beranda JKT48";
+        renderFeed();
+      } else if (viewName === "search") {
+        document.getElementById("headerTitle").textContent = "Cari Akun";
+        renderUserSearch();
+      } else if (viewName === "dm") {
+        document.getElementById("headerTitle").textContent = "Pesan Langsung (DM)";
+        renderDmContacts();
+      }
+    }
 
-}
+    // --- AUTHENTICATION ---
+    function updateAuthUI() {
+      const sidebarBox = document.getElementById("sidebarAuthBox");
+      const mobileTop = document.getElementById("mobileTopAuth");
+      const composer = document.getElementById("composerContainer");
+      const guestBanner = document.getElementById("guestBanner");
 
-}
+      if (currentUser) {
+        composer.style.display = "flex";
+        guestBanner.style.display = "none";
+        document.getElementById("composerAvatar").textContent = currentUser.name[0];
 
-},1000);
+        sidebarBox.innerHTML = `
+          <div style="padding:12px; background:var(--bg-secondary); border-radius:14px; border:1px solid var(--border-color);">
+            <div style="font-weight:700; font-size:14px;">${escapeHtml(currentUser.name)}</div>
+            <div style="font-size:12px; color:var(--text-secondary); margin-bottom:10px;">@${escapeHtml(currentUser.userId)}</div>
+            <button class="btn btn-outline btn-sm" style="width:100%;" onclick="logout()">Keluar</button>
+          </div>
+        `;
+        mobileTop.innerHTML = `<button class="btn btn-outline btn-sm" onclick="logout()">Keluar</button>`;
+      } else {
+        composer.style.display = "none";
+        guestBanner.style.display = "flex";
+        sidebarBox.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-primary" onclick="openAuthModal('login')">Masuk Akun</button>
+            <button class="btn btn-outline" onclick="openAuthModal('register')">Daftar Akun</button>
+          </div>
+        `;
+        mobileTop.innerHTML = `<button class="btn btn-primary btn-sm" onclick="openAuthModal('login')">Masuk</button>`;
+      }
+    }
 
-function celebrate(){
+    function openAuthModal(mode) {
+      document.getElementById("authModal").classList.add("active");
+      switchAuthTab(mode);
+    }
 
-for(let i=0;i<120;i++){
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.remove("active");
+    }
 
-const dot=document.createElement("div");
+    function switchAuthTab(mode) {
+      const isLogin = mode === "login";
+      document.getElementById("loginForm").style.display = isLogin ? "block" : "none";
+      document.getElementById("registerForm").style.display = isLogin ? "none" : "block";
+      document.getElementById("authModalTitle").textContent = isLogin ? "Masuk ke Wotspace" : "Daftar Akun Baru";
 
-dot.className="firework";
+      document.getElementById("tabLoginBtn").style.background = isLogin ? "var(--accent)" : "transparent";
+      document.getElementById("tabLoginBtn").style.color = isLogin ? "#fff" : "var(--text-primary)";
+      document.getElementById("tabRegisterBtn").style.background = !isLogin ? "var(--accent)" : "transparent";
+      document.getElementById("tabRegisterBtn").style.color = !isLogin ? "#fff" : "var(--text-primary)";
+    }
 
-dot.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    async function handleRegister(e) {
+      e.preventDefault();
+      const userId = document.getElementById("regUserId").value.trim();
+      if (/\s/.test(userId)) {
+        showToast("User ID tidak boleh menggunakan spasi!");
+        return;
+      }
 
-dot.style.left=(40+Math.random()*20)+"%";
+      const btn = document.getElementById("btnRegSubmit");
+      btn.disabled = true;
+      btn.textContent = "Mendaftarkan...";
 
-dot.style.top=(20+Math.random()*40)+"%";
+      try {
+        const res = await _0xAPI.call({
+          action: "register",
+          name: document.getElementById("regName").value,
+          userId: userId,
+          password: document.getElementById("regPassword").value,
+          oshi: document.getElementById("regOshi").value,
+          bio: document.getElementById("regBio").value
+        });
 
-dot.style.setProperty("--x",(Math.random()*500-250)+"px");
+        if (res.status === "success") {
+          currentUser = res.user;
+          localStorage.setItem("wotspace_user", JSON.stringify(currentUser));
+          closeAuthModal();
+          updateAuthUI();
+          loadFeed();
+          showToast("Akun berhasil dibuat! Selamat datang, " + currentUser.name);
+        } else {
+          alert(res.message);
+        }
+      } catch (err) {
+        showToast("Gagal terhubung ke server.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Buat Akun";
+      }
+    }
 
-dot.style.setProperty("--y",(Math.random()*500-250)+"px");
+    async function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnLoginSubmit");
+      btn.disabled = true;
+      btn.textContent = "Memeriksa...";
 
-document.body.appendChild(dot);
+      try {
+        const res = await _0xAPI.call({
+          action: "login",
+          userId: document.getElementById("loginUserId").value,
+          password: document.getElementById("loginPassword").value
+        });
 
-setTimeout(()=>dot.remove(),1800);
+        if (res.status === "success") {
+          currentUser = res.user;
+          localStorage.setItem("wotspace_user", JSON.stringify(currentUser));
+          closeAuthModal();
+          updateAuthUI();
+          renderFeed();
+          // Peringatan jaga password agar tidak bocor
+          document.getElementById("loginSuccessWarningModal").classList.add("active");
+        } else {
+          alert(res.message);
+        }
+      } catch (err) {
+        showToast("Terjadi kesalahan koneksi.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Masuk Sekarang";
+      }
+    }
 
-}
+    function logout() {
+      currentUser = null;
+      localStorage.removeItem("wotspace_user");
+      updateAuthUI();
+      switchView("feed");
+      showToast("Berhasil keluar akun.");
+    }
 
-for(let i=0;i<6;i++){
+    // --- FEED & POSTING ---
+    async function loadFeed(silent = false) {
+      const indicator = document.getElementById("syncIndicator");
+      indicator.textContent = "Memuat...";
+      try {
+        const res = await _0xAPI.call({ action: "getFeed" });
+        if (res.status === "success") {
+          appData = res;
+          renderFeed();
+          indicator.textContent = "Terbaru";
+        }
+      } catch (e) {
+        indicator.textContent = "Offline";
+      }
+    }
 
-setTimeout(()=>{
+    function manualRefreshFeed() {
+      document.getElementById("manualRefreshBtn").style.display = "none";
+      loadFeed();
+      showToast("Linimasa berhasil diperbarui!");
+    }
 
-const star=document.createElement("div");
+    function handleMediaSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
 
-star.className="shooting";
+      if (file.size > 15 * 1024 * 1024) {
+        showToast("Ukuran maksimal file 15MB agar upload lancar.");
+        return;
+      }
 
-star.style.top=(Math.random()*40)+"%";
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const base64Full = e.target.result;
+        const base64Data = base64Full.split(",")[1];
+        selectedMedia = {
+          base64: base64Data,
+          mime: file.type,
+          name: file.name,
+          previewUrl: base64Full
+        };
 
-document.body.appendChild(star);
+        const previewBox = document.getElementById("mediaPreviewBox");
+        previewBox.style.display = "block";
+        if (file.type.startsWith("image/")) {
+          previewBox.innerHTML = `<img src="${base64Full}"><button class="remove-media" onclick="clearMedia()">✕</button>`;
+        } else {
+          previewBox.innerHTML = `<video src="${base64Full}" controls></video><button class="remove-media" onclick="clearMedia()">✕</button>`;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
 
-setTimeout(()=>star.remove(),1600);
+    function clearMedia() {
+      selectedMedia = null;
+      document.getElementById("mediaInput").value = "";
+      document.getElementById("mediaPreviewBox").style.display = "none";
+      document.getElementById("mediaPreviewBox").innerHTML = "";
+    }
 
-},i*450);
+    async function submitPost() {
+      if (!currentUser) return openAuthModal("login");
+      const content = document.getElementById("postText").value.trim();
+      if (!content && !selectedMedia) {
+        showToast("Tulis sesuatu atau pilih foto/video dulu!");
+        return;
+      }
 
-}
+      const btn = document.getElementById("btnPublish");
+      btn.disabled = true;
+      btn.textContent = "Mengunggah...";
 
-}
+      try {
+        const payload = {
+          action: "createPost",
+          userId: currentUser.userId,
+          name: currentUser.name,
+          oshi: currentUser.oshi,
+          content: content,
+          mediaBase64: selectedMedia ? selectedMedia.base64 : "",
+          mediaMime: selectedMedia ? selectedMedia.mime : "",
+          fileName: selectedMedia ? selectedMedia.name : ""
+        };
 
-</script>
+        const res = await _0xAPI.call(payload);
+        if (res.status === "success") {
+          document.getElementById("postText").value = "";
+          clearMedia();
+          showToast("Berhasil diposting ke beranda!");
+          await loadFeed();
+        } else {
+          showToast("Gagal memposting.");
+        }
+      } catch (e) {
+        showToast("Gagal terhubung saat mengunggah.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Posting";
+      }
+    }
 
+    async function deleteMyPost(postId) {
+      if (!currentUser) return;
+      if (!confirm("Yakin ingin menghapus postingan ini secara permanen?")) return;
+
+      try {
+        const res = await _0xAPI.call({
+          action: "deletePost",
+          postId: postId,
+          userId: currentUser.userId
+        });
+        if (res.status === "success") {
+          showToast("Postingan dihapus.");
+          loadFeed();
+        } else {
+          alert(res.message);
+        }
+      } catch (e) {
+        showToast("Gagal menghapus postingan.");
+      }
+    }
+
+    // --- LIKE & KOMENTAR ---
+    async function handleLike(postId) {
+      if (!currentUser) {
+        showToast("Silakan login untuk menyukai postingan!");
+        return openAuthModal("login");
+      }
+
+      // Optimistic Realtime UI Update
+      const post = appData.posts.find(p => p.postId === postId);
+      if (post) {
+        const idx = post.likes.indexOf(currentUser.userId);
+        if (idx > -1) post.likes.splice(idx, 1);
+        else post.likes.push(currentUser.userId);
+        renderFeed();
+      }
+
+      try {
+        const res = await _0xAPI.call({
+          action: "toggleLike",
+          postId: postId,
+          userId: currentUser.userId
+        });
+        if (res.status === "success" && post) {
+          post.likes = res.likes;
+          renderFeed();
+        }
+      } catch (e) {}
+    }
+
+    function toggleComments(postId) {
+      const box = document.getElementById("comments-" + postId);
+      if (box) box.classList.toggle("open");
+    }
+
+    function setReplyTarget(postId, commentId, userName) {
+      if (!currentUser) return openAuthModal("login");
+      const input = document.getElementById("cmt-input-" + postId);
+      input.setAttribute("data-parent", commentId);
+      input.placeholder = "Membalas @" + userName + "...";
+      input.focus();
+    }
+
+    async function submitComment(postId) {
+      if (!currentUser) return openAuthModal("login");
+      const input = document.getElementById("cmt-input-" + postId);
+      const text = input.value.trim();
+      if (!text) return;
+
+      const parentCommentId = input.getAttribute("data-parent") || "";
+      input.value = "";
+      input.removeAttribute("data-parent");
+      input.placeholder = "Tulis komentar...";
+
+      try {
+        await _0xAPI.call({
+          action: "addComment",
+          postId: postId,
+          parentCommentId: parentCommentId,
+          userId: currentUser.userId,
+          name: currentUser.name,
+          content: text
+        });
+        await loadFeed();
+        const box = document.getElementById("comments-" + postId);
+        if (box) box.classList.add("open");
+      } catch (e) {
+        showToast("Gagal mengirim komentar.");
+      }
+    }
+
+    function renderFeed(filterUserId = null) {
+      const container = filterUserId
+        ? document.getElementById("profilePostsList")
+        : document.getElementById("feedList");
+
+      let postsToRender = appData.posts;
+      if (filterUserId) {
+        postsToRender = postsToRender.filter(p => p.userId === filterUserId);
+      }
+
+      if (!postsToRender.length) {
+        container.innerHTML = `<div style="padding:40px 20px; text-align:center; color:var(--text-secondary);">Belum ada postingan di sini.</div>`;
+        return;
+      }
+
+      container.innerHTML = postsToRender.map(post => {
+        const isLiked = currentUser && post.likes.includes(currentUser.userId);
+        const isOwner = currentUser && currentUser.userId === post.userId;
+        const postComments = appData.comments.filter(c => c.postId === post.postId);
+
+        let mediaHtml = "";
+        if (post.mediaType === "image" && post.mediaUrl) {
+          mediaHtml = `<div class="post-media"><img src="${post.mediaUrl}" loading="lazy" alt="Media"></div>`;
+        } else if (post.mediaType === "video" && post.mediaUrl) {
+          mediaHtml = `<div class="post-media"><iframe src="${post.mediaUrl}" allow="autoplay"></iframe></div>`;
+        }
+
+        // Susun komentar utama dan balasan
+        const rootComments = postComments.filter(c => !c.parentCommentId);
+        const commentsHtml = rootComments.map(c => {
+          const replies = postComments.filter(r => r.parentCommentId === c.commentId);
+          const repliesHtml = replies.map(r => `
+            <div class="comment-item comment-reply">
+              <strong>${escapeHtml(r.name)}</strong> <span style="color:var(--text-secondary); font-size:12px;">@${escapeHtml(r.userId)}</span>
+              <div style="margin-top:3px;">${escapeHtml(r.content)}</div>
+            </div>
+          `).join("");
+
+          return `
+            <div class="comment-item">
+              <div style="display:flex; justify-content:space-between;">
+                <div><strong>${escapeHtml(c.name)}</strong> <span style="color:var(--text-secondary); font-size:12px;">@${escapeHtml(c.userId)}</span></div>
+                <button style="background:none; border:none; color:var(--accent); font-size:12px; cursor:pointer; font-weight:600;" onclick="setReplyTarget('${post.postId}', '${c.commentId}', '${escapeHtml(c.userId)}')">Balas</button>
+              </div>
+              <div style="margin-top:4px;">${escapeHtml(c.content)}</div>
+            </div>
+            ${repliesHtml}
+          `;
+        }).join("");
+
+        return `
+          <article class="post-card">
+            <div class="avatar" onclick="openUserProfile('${escapeHtml(post.userId)}')">${escapeHtml(post.name[0])}</div>
+            <div class="post-main">
+              <div class="post-header">
+                <div class="post-author-info" onclick="openUserProfile('${escapeHtml(post.userId)}')">
+                  <span class="author-name">${escapeHtml(post.name)}</span>
+                  <span class="author-id">@${escapeHtml(post.userId)}</span>
+                  <span class="oshi-badge">Oshi: ${escapeHtml(post.oshi || "JKT48")}</span>
+                </div>
+                ${isOwner ? `<button class="action-btn" style="color:#ef4444;" onclick="deleteMyPost('${post.postId}')" title="Hapus Postingan">🗑️</button>` : ""}
+              </div>
+
+              <div class="post-content">${escapeHtml(post.content)}</div>
+              ${mediaHtml}
+
+              <div class="post-actions">
+                <button class="action-btn ${isLiked ? 'liked' : ''}" onclick="handleLike('${post.postId}')">
+                  ${isLiked ? '❤️' : '🤍'} <span>${post.likes.length}</span>
+                </button>
+                <button class="action-btn" onclick="toggleComments('${post.postId}')">
+                  💬 <span>${postComments.length}</span>
+                </button>
+              </div>
+
+              <div class="comments-box" id="comments-${post.postId}">
+                ${commentsHtml}
+                <div class="comment-input-row">
+                  <input type="text" id="cmt-input-${post.postId}" class="input-field" placeholder="Tulis komentar..." onkeydown="if(event.key==='Enter') submitComment('${post.postId}')">
+                  <button class="btn btn-primary btn-sm" onclick="submitComment('${post.postId}')">Kirim</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // --- SEARCH AKUN, PROFIL & FOLLOW ---
+    function renderUserSearch() {
+      const q = document.getElementById("searchUserInput").value.toLowerCase().trim();
+      const box = document.getElementById("searchUserResults");
+
+      const filtered = appData.users.filter(u =>
+        u.name.toLowerCase().includes(q) ||
+        u.userId.toLowerCase().includes(q) ||
+        (u.oshi && u.oshi.toLowerCase().includes(q))
+      );
+
+      if (!filtered.length) {
+        box.innerHTML = `<p style="color:var(--text-secondary); text-align:center;">Akun tidak ditemukan.</p>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map(u => `
+        <div onclick="openUserProfile('${escapeHtml(u.userId)}')" style="display:flex; align-items:center; justify-content:space-between; padding:14px; border-bottom:1px solid var(--border-color); cursor:pointer;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="avatar">${escapeHtml(u.name[0])}</div>
+            <div>
+              <div style="font-weight:700;">${escapeHtml(u.name)} <span class="oshi-badge">${escapeHtml(u.oshi || "JKT48")}</span></div>
+              <div style="font-size:13px; color:var(--text-secondary);">@${escapeHtml(u.userId)}</div>
+            </div>
+          </div>
+          <span style="color:var(--accent); font-size:13px; font-weight:600;">Lihat Profil →</span>
+        </div>
+      `).join("");
+    }
+
+    function openMyProfile() {
+      if (!currentUser) return openAuthModal("login");
+      openUserProfile(currentUser.userId);
+    }
+
+    function isFollowing(followerId, followingId) {
+      return appData.follows.some(f => f.followerId === followerId && f.followingId === followingId);
+    }
+
+    function isMutualFollow(userA, userB) {
+      return isFollowing(userA, userB) && isFollowing(userB, userA);
+    }
+
+    function openUserProfile(targetUserId) {
+      switchView("profile");
+      const user = appData.users.find(u => u.userId === targetUserId) ||
+                   (currentUser && currentUser.userId === targetUserId ? currentUser : null);
+
+      if (!user) return;
+      document.getElementById("headerTitle").textContent = user.name;
+
+      const followersCount = appData.follows.filter(f => f.followingId === user.userId).length;
+      const followingCount = appData.follows.filter(f => f.followerId === user.userId).length;
+
+      let actionButtons = "";
+      if (currentUser && currentUser.userId !== user.userId) {
+        const following = isFollowing(currentUser.userId, user.userId);
+        const mutual = isMutualFollow(currentUser.userId, user.userId);
+
+        actionButtons = `
+          <div style="display:flex; gap:10px; margin-top:14px;">
+            <button class="btn ${following ? 'btn-outline' : 'btn-primary'} btn-sm" onclick="handleToggleFollow('${escapeHtml(user.userId)}')">
+              ${following ? 'Mengikuti ✓' : '+ Ikuti'}
+            </button>
+            ${mutual
+              ? `<button class="btn btn-primary btn-sm" onclick="openDmWith('${escapeHtml(user.userId)}')">✉️ Kirim DM</button>`
+              : `<button class="btn btn-outline btn-sm" disabled title="Harus saling follow untuk DM" style="opacity:0.5; cursor:not-allowed;">🔒 DM (Wajib Saling Follow)</button>`
+            }
+          </div>
+        `;
+      }
+
+      document.getElementById("profileDetailContainer").innerHTML = `
+        <div class="profile-banner">
+          <div style="display:flex; align-items:center; gap:16px;">
+            <div class="avatar" style="width:64px; height:64px; font-size:24px;">${escapeHtml(user.name[0])}</div>
+            <div>
+              <h2 style="font-size:20px; font-weight:800;">${escapeHtml(user.name)}</h2>
+              <div style="color:var(--text-secondary); font-size:14px;">@${escapeHtml(user.userId)}</div>
+              <div style="margin-top:6px;"><span class="oshi-badge">Oshi: ${escapeHtml(user.oshi || "JKT48")}</span></div>
+            </div>
+          </div>
+          <p style="margin-top:14px; font-size:14.5px; line-height:1.5;">${escapeHtml(user.bio || "Belum ada bio.")}</p>
+          <div style="display:flex; gap:18px; margin-top:12px; font-size:13.5px; color:var(--text-secondary);">
+            <span><strong style="color:var(--text-primary);">${followingCount}</strong> Mengikuti</span>
+            <span><strong style="color:var(--text-primary);">${followersCount}</strong> Pengikut</span>
+          </div>
+          ${actionButtons}
+        </div>
+      `;
+
+      renderFeed(user.userId);
+    }
+
+    async function handleToggleFollow(targetId) {
+      if (!currentUser) return openAuthModal("login");
+      try {
+        await _0xAPI.call({
+          action: "toggleFollow",
+          followerId: currentUser.userId,
+          followingId: targetId
+        });
+        await loadFeed();
+        openUserProfile(targetId);
+      } catch (e) {
+        showToast("Gagal memproses follow.");
+      }
+    }
+
+    // --- DIRECT MESSAGE (SALING FOLLOW) ---
+    function renderDmContacts() {
+      const listBox = document.getElementById("dmListContainer");
+      const chatRoom = document.getElementById("dmChatRoom");
+      listBox.style.display = "block";
+      chatRoom.style.display = "none";
+
+      if (!currentUser) {
+        listBox.innerHTML = `<p style="text-align:center; color:var(--text-secondary);">Silakan masuk akun untuk menggunakan fitur DM.</p>`;
+        return;
+      }
+
+      const mutualUsers = appData.users.filter(u =>
+        u.userId !== currentUser.userId && isMutualFollow(currentUser.userId, u.userId)
+      );
+
+      if (!mutualUsers.length) {
+        listBox.innerHTML = `
+          <div style="text-align:center; padding:30px 10px; color:var(--text-secondary);">
+            <div style="font-size:32px; margin-bottom:8px;">🤝</div>
+            <p>Belum ada teman yang saling follow.</p>
+            <small>Fitur DM hanya terbuka jika kamu dan pengguna lain saling mengikuti.</small>
+          </div>
+        `;
+        return;
+      }
+
+      listBox.innerHTML = `
+        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:12px;">Teman Saling Follow (Siap DM):</p>
+        ${mutualUsers.map(u => `
+          <div onclick="openDmWith('${escapeHtml(u.userId)}')" style="display:flex; align-items:center; justify-content:space-between; padding:14px; background:var(--bg-secondary); border-radius:14px; margin-bottom:10px; cursor:pointer;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div class="avatar">${escapeHtml(u.name[0])}</div>
+              <div>
+                <div style="font-weight:700;">${escapeHtml(u.name)}</div>
+                <div style="font-size:12.5px; color:var(--text-secondary);">@${escapeHtml(u.userId)}</div>
+              </div>
+            </div>
+            <span class="btn btn-primary btn-sm">Chat</span>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    function openDmWith(partnerId) {
+      if (!currentUser) return openAuthModal("login");
+      if (!isMutualFollow(currentUser.userId, partnerId)) {
+        showToast("DM hanya bisa diakses jika saling follow!");
+        return;
+      }
+
+      switchView("dm");
+      activeDmPartner = partnerId;
+      document.getElementById("dmListContainer").style.display = "none";
+      document.getElementById("dmChatRoom").style.display = "flex";
+      document.getElementById("dmPartnerName").textContent = "@" + partnerId;
+
+      fetchDmMessages();
+      dmPollTimer = setInterval(fetchDmMessages, 8000);
+    }
+
+    function backToDmList() {
+      if (dmPollTimer) clearInterval(dmPollTimer);
+      activeDmPartner = null;
+      renderDmContacts();
+    }
+
+    async function fetchDmMessages() {
+      if (!currentUser || !activeDmPartner) return;
+      try {
+        const res = await _0xAPI.call({
+          action: "getDMs",
+          user1: currentUser.userId,
+          user2: activeDmPartner
+        });
+        if (res.status === "success") {
+          const box = document.getElementById("dmMessagesList");
+          box.innerHTML = res.messages.map(m => `
+            <div class="dm-bubble ${m.senderId === currentUser.userId ? 'dm-mine' : 'dm-theirs'}">
+              ${escapeHtml(m.message)}
+            </div>
+          `).join("");
+          box.scrollTop = box.scrollHeight;
+        }
+      } catch (e) {}
+    }
+
+    async function sendDirectMessage() {
+      const input = document.getElementById("dmInputText");
+      const text = input.value.trim();
+      if (!text || !currentUser || !activeDmPartner) return;
+
+      input.value = "";
+      try {
+        await _0xAPI.call({
+          action: "sendDM",
+          senderId: currentUser.userId,
+          receiverId: activeDmPartner,
+          message: text
+        });
+        fetchDmMessages();
+      } catch (e) {
+        showToast("Gagal mengirim pesan.");
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
 </body>
-</html>
+  </html>
